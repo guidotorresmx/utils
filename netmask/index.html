@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netmask &amp; CIDR Calculator | guidotorres.mx</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/utils.css" />
+    <script defer src="./netmask.js"></script>
+  </head>
+  <body>
+    <main class="util-wrap util-stack">
+      <header class="util-header">
+        <div>
+          <div class="util-badge">
+            <span class="util-dot" aria-hidden="true"></span>
+            <span>IPv4 Networking Util</span>
+          </div>
+          <h1 class="util-title">
+            Netmask &amp; <span class="text-gradient">CIDR Calculator</span>
+          </h1>
+          <p class="util-sub">
+            Type an IPv4/CIDR, drag the prefix slider, or click bits in the
+            32-bit binary grid below.
+          </p>
+        </div>
+      </header>
+
+      <section class="util-card">
+        <div class="nm-controls">
+          <div class="nm-field">
+            <label for="nm-ip">IPv4 Address (or IP/CIDR)</label>
+            <input
+              id="nm-ip"
+              class="nm-input"
+              type="text"
+              value="192.168.1.217"
+              placeholder="192.168.1.217/24"
+              spellcheck="false"
+            />
+          </div>
+          <div class="nm-field">
+            <label for="nm-mask">Subnet Mask</label>
+            <input
+              id="nm-mask"
+              class="nm-input"
+              type="text"
+              value="255.255.255.0"
+              placeholder="255.255.255.0"
+              spellcheck="false"
+            />
+          </div>
+          <div class="nm-field">
+            <label for="nm-prefix-select">CIDR Prefix</label>
+            <select id="nm-prefix-select" class="nm-input"></select>
+          </div>
+        </div>
+
+        <div class="nm-slider-row">
+          <input
+            id="nm-slider"
+            class="nm-slider"
+            type="range"
+            min="0"
+            max="32"
+            value="24"
+            aria-label="CIDR prefix length"
+          />
+          <span class="nm-cidr-pill" id="nm-cidr-pill">/24</span>
+        </div>
+
+        <div class="nm-presets" id="nm-presets">
+          <span class="nm-preset-label">Presets:</span>
+          <button type="button" class="nm-chip" data-prefix="8">/8</button>
+          <button type="button" class="nm-chip" data-prefix="16">/16</button>
+          <button type="button" class="nm-chip is-active" data-prefix="24">/24</button>
+          <button type="button" class="nm-chip" data-prefix="26">/26</button>
+          <button type="button" class="nm-chip" data-prefix="28">/28</button>
+          <button type="button" class="nm-chip" data-prefix="30">/30</button>
+          <button type="button" class="nm-chip" data-prefix="32">/32</button>
+        </div>
+
+        <p class="nm-err" id="nm-err" role="status"></p>
+      </section>
+
+      <section class="nm-results" aria-label="Subnet details">
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Network CIDR</span>
+            <button type="button" class="nm-copy" data-copy="cidr">Copy</button>
+          </div>
+          <div class="nm-stat-val nm-stat-val--coral" id="out-cidr">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Broadcast Address</span>
+            <button type="button" class="nm-copy" data-copy="bcast">Copy</button>
+          </div>
+          <div class="nm-stat-val" id="out-bcast">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Wildcard Mask</span>
+            <button type="button" class="nm-copy" data-copy="wild">Copy</button>
+          </div>
+          <div class="nm-stat-val nm-stat-val--violet" id="out-wild">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Usable Host Range</span>
+            <button type="button" class="nm-copy" data-copy="range">Copy</button>
+          </div>
+          <div class="nm-stat-val" id="out-range">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Usable / Total IPs</span>
+          </div>
+          <div class="nm-stat-val nm-stat-val--coral" id="out-hosts">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Address Scope</span>
+          </div>
+          <div class="nm-stat-val" id="out-scope">—</div>
+        </div>
+      </section>
+
+      <section class="util-card">
+        <div class="nm-bits-head">
+          <span class="nm-stat-label">Interactive 32-Bit Binary Map (click any bit to flip)</span>
+          <div class="nm-bits-legend">
+            <span><i class="nm-leg-dot nm-leg-dot--net"></i>Network bits</span>
+            <span><i class="nm-leg-dot nm-leg-dot--host"></i>Host bits</span>
+          </div>
+        </div>
+        <div class="nm-octets" id="nm-octets"></div>
+      </section>
+    </main>
+  </body>
+</html>

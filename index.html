@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utils | guidotorres.mx</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/utils.css" />
+  </head>
+  <body>
+    <main class="util-wrap util-stack">
+      <header class="util-header">
+        <div>
+          <div class="util-badge">
+            <span class="util-dot" aria-hidden="true"></span>
+            <span>guidotorresmx/utils</span>
+          </div>
+          <h1 class="util-title">
+            Interactive <span class="text-gradient">Utilities</span>
+          </h1>
+          <p class="util-sub">
+            Standalone iframe-ready tools matching the guidotorres.mx palette.
+          </p>
+        </div>
+        <a
+          href="https://www.guidotorres.mx/tools/"
+          style="
+            color: var(--accent-coral);
+            font-size: 0.88rem;
+            text-decoration: none;
+          "
+          >Open in Main Site →</a
+        >
+      </header>
+
+      <section class="util-card">
+        <h2 style="font-family: var(--font-display); margin-bottom: 8px">
+          Available Utilities
+        </h2>
+        <ul style="list-style: none; display: grid; gap: 10px">
+          <li>
+            <a
+              href="./netmask/"
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 14px 16px;
+                border-radius: 12px;
+                background: rgba(7, 10, 18, 0.65);
+                border: 1px solid var(--border-subtle);
+                color: var(--text-primary);
+                text-decoration: none;
+              "
+            >
+              <span>
+                <strong>Netmask &amp; CIDR Calculator</strong>
+                <span
+                  style="
+                    display: block;
+                    color: var(--text-secondary);
+                    font-size: 0.84rem;
+                    margin-top: 2px;
+                  "
+                  >IPv4 subnetting, wildcard mask, host range, and clickable
+                  32-bit binary grid.</span
+                >
+              </span>
+              <span style="color: var(--accent-coral); font-family: var(--font-mono)"
+                >/netmask/ →</span
+              >
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
