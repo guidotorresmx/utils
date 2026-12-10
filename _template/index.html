@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utility Name | guidotorres.mx</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/utils.css" />
+    <script defer src="./util.js"></script>
+  </head>
+  <body>
+    <main class="util-wrap util-stack">
+      <header class="util-header">
+        <div>
+          <div class="util-badge">
+            <span class="util-dot" aria-hidden="true"></span>
+            <span>Category · Util</span>
+          </div>
+          <h1 class="util-title">
+            Utility <span class="text-gradient">Title</span>
+          </h1>
+          <p class="util-sub">
+            Short one-line description of what this utility does.
+          </p>
+        </div>
+      </header>
+
+      <section class="util-card">
+        <div class="nm-field">
+          <label for="util-input">Input</label>
+          <input
+            id="util-input"
+            class="nm-input"
+            type="text"
+            placeholder="Enter value..."
+            spellcheck="false"
+          />
+        </div>
+        <p class="nm-err" id="util-err" role="status"></p>
+      </section>
+
+      <section class="util-card">
+        <div class="nm-stat-top">
+          <span class="nm-stat-label">Output</span>
+          <button type="button" class="nm-copy" id="util-copy">Copy</button>
+        </div>
+        <div class="nm-stat-val nm-stat-val--coral" id="util-output">—</div>
+      </section>
+    </main>
+  </body>
+</html>
