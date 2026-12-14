@@ -10,13 +10,19 @@
   const errEl = document.getElementById("util-err");
   const copyBtn = document.getElementById("util-copy");
 
+  let lastPostedHeight = 0;
+
   const notifyParentHeight = () => {
     if (window.parent && window.parent !== window) {
+      const root = document.querySelector(".util-wrap") || document.body;
+      const height = Math.ceil(root.getBoundingClientRect().height);
+      if (height <= 0 || height === lastPostedHeight) return;
+      lastPostedHeight = height;
       window.parent.postMessage(
         {
           type: "util-resize",
           id: UTIL_ID,
-          height: document.documentElement.scrollHeight,
+          height,
         },
         "*"
       );

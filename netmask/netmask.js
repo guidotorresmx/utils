@@ -74,9 +74,14 @@
     return "Public / Routable";
   };
 
+  let lastPostedHeight = 0;
+
   const notifyParentHeight = () => {
     if (window.parent && window.parent !== window) {
-      const h = document.documentElement.scrollHeight;
+      const root = document.querySelector(".util-wrap") || document.body;
+      const h = Math.ceil(root.getBoundingClientRect().height);
+      if (h <= 0 || h === lastPostedHeight) return;
+      lastPostedHeight = h;
       window.parent.postMessage({ type: "util-resize", id: "netmask", height: h }, "*");
     }
   };
