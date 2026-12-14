@@ -4,7 +4,8 @@ This repository hosts standalone, iframe-ready developer utilities published via
 
 ## Repository Structure
 
-- `css/utils.css` — Shared dark-glass stylesheet matching `guidotorres.mx` (`#07080d` base, `#f58a78` coral, `#9477f5` violet, `Space Grotesk` / `Inter` / `JetBrains Mono`).
+- `css/utils.css` — Imports the canonical design system (`https://www.guidotorres.mx/css/tokens.css` and `ui.css`) and adds utility-specific classes (`.nm-*`, `.bc-*`).
+- Shared iframe bridge is available at `https://www.guidotorres.mx/js/embed-bridge.js` (`window.UtilEmbed`).
 - `_template/` — Starter template (`index.html`, `util.js`) for creating new utilities.
 - `<util-id>/` — Each utility lives in its own folder (e.g., `netmask/`) with `index.html` and its JS file(s).
 - `index.html` — Standalone directory listing all utilities in this repository.

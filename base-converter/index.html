@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Base Converter (BIN · OCT · DEC · HEX) | guidotorres.mx</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/utils.css" />
+    <script defer src="./util.js"></script>
+  </head>
+  <body>
+    <main class="util-wrap util-stack">
+      <header class="util-header">
+        <div>
+          <div class="util-badge">
+            <span class="util-dot" aria-hidden="true"></span>
+            <span>Number Systems Util</span>
+          </div>
+          <h1 class="util-title">
+            Base <span class="text-gradient">Converter</span>
+          </h1>
+          <p class="util-sub">
+            Convert instantaneously between Binary, Octal, Decimal, and
+            Hexadecimal — or flip bits directly in the interactive grid.
+          </p>
+        </div>
+      </header>
+
+      <section class="util-card">
+        <div class="bc-toolbar">
+          <div class="bc-group" id="bc-widths" role="group" aria-label="Bit width">
+            <span class="nm-preset-label">Width:</span>
+            <button type="button" class="nm-chip" data-width="8">8-bit</button>
+            <button type="button" class="nm-chip" data-width="16">16-bit</button>
+            <button type="button" class="nm-chip is-active" data-width="32">32-bit</button>
+            <button type="button" class="nm-chip" data-width="64">64-bit</button>
+          </div>
+          <div class="bc-group" id="bc-signed" role="group" aria-label="Representation mode">
+            <button type="button" class="nm-chip is-active" data-signed="0">Unsigned</button>
+            <button type="button" class="nm-chip" data-signed="1">Signed (2's Comp)</button>
+          </div>
+        </div>
+
+        <div class="bc-inputs">
+          <div class="nm-field">
+            <div class="bc-field-head">
+              <label for="bc-dec">Decimal<span class="bc-base-tag">BASE 10</span></label>
+              <button type="button" class="nm-copy" data-copy="dec">Copy</button>
+            </div>
+            <input
+              id="bc-dec"
+              class="nm-input"
+              type="text"
+              value="255"
+              placeholder="e.g. 255 or -42"
+              spellcheck="false"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="nm-field">
+            <div class="bc-field-head">
+              <label for="bc-hex">Hexadecimal<span class="bc-base-tag">BASE 16</span></label>
+              <button type="button" class="nm-copy" data-copy="hex">Copy</button>
+            </div>
+            <div class="bc-input-wrap">
+              <span class="bc-prefix" aria-hidden="true">0x</span>
+              <input
+                id="bc-hex"
+                class="nm-input nm-input--prefixed"
+                type="text"
+                value="FF"
+                placeholder="e.g. FF or DEADBEEF"
+                spellcheck="false"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="nm-field">
+            <div class="bc-field-head">
+              <label for="bc-bin">Binary<span class="bc-base-tag">BASE 2</span></label>
+              <button type="button" class="nm-copy" data-copy="bin">Copy</button>
+            </div>
+            <div class="bc-input-wrap">
+              <span class="bc-prefix" aria-hidden="true">0b</span>
+              <input
+                id="bc-bin"
+                class="nm-input nm-input--prefixed"
+                type="text"
+                value="11111111"
+                placeholder="e.g. 1111 1111"
+                spellcheck="false"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="nm-field">
+            <div class="bc-field-head">
+              <label for="bc-oct">Octal<span class="bc-base-tag">BASE 8</span></label>
+              <button type="button" class="nm-copy" data-copy="oct">Copy</button>
+            </div>
+            <div class="bc-input-wrap">
+              <span class="bc-prefix" aria-hidden="true">0o</span>
+              <input
+                id="bc-oct"
+                class="nm-input nm-input--prefixed"
+                type="text"
+                value="377"
+                placeholder="e.g. 377 or 755"
+                spellcheck="false"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-ops" id="bc-ops" aria-label="Bitwise operations">
+          <span class="nm-preset-label">Bitwise:</span>
+          <button type="button" class="bc-op-btn" data-op="shl">&lt;&lt; 1</button>
+          <button type="button" class="bc-op-btn" data-op="shr">&gt;&gt; 1</button>
+          <button type="button" class="bc-op-btn" data-op="not">~ NOT</button>
+          <button type="button" class="bc-op-btn" data-op="inc">+1</button>
+          <button type="button" class="bc-op-btn" data-op="dec">-1</button>
+          <button type="button" class="bc-op-btn" data-op="zero">Zero</button>
+          <button type="button" class="bc-op-btn" data-op="max">Max</button>
+        </div>
+
+        <div class="nm-presets" id="bc-presets">
+          <span class="nm-preset-label">Presets:</span>
+          <button type="button" class="nm-chip" data-val="0">0</button>
+          <button type="button" class="nm-chip" data-val="42">42</button>
+          <button type="button" class="nm-chip is-active" data-val="255">255 (0xFF)</button>
+          <button type="button" class="nm-chip" data-val="493">0o755</button>
+          <button type="button" class="nm-chip" data-val="1024">1024</button>
+          <button type="button" class="nm-chip" data-val="65535">0xFFFF</button>
+          <button type="button" class="nm-chip" data-val="3735928559">0xDEADBEEF</button>
+        </div>
+
+        <p class="nm-err" id="bc-err" role="status"></p>
+      </section>
+
+      <section class="bc-results" aria-label="Formatted representations">
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Padded Hex</span>
+            <button type="button" class="nm-copy" data-copy="hex-pad">Copy</button>
+          </div>
+          <div class="nm-stat-val nm-stat-val--coral" id="out-hex-pad">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Grouped Binary</span>
+            <button type="button" class="nm-copy" data-copy="bin-grp">Copy</button>
+          </div>
+          <div class="nm-stat-val" id="out-bin-grp">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Prefixed Octal</span>
+            <button type="button" class="nm-copy" data-copy="oct-pre">Copy</button>
+          </div>
+          <div class="nm-stat-val nm-stat-val--violet" id="out-oct-pre">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Signed / Unsigned</span>
+          </div>
+          <div class="nm-stat-val" id="out-signed-pair">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Bytes (Big / Little Endian)</span>
+            <button type="button" class="nm-copy" data-copy="bytes-be">Copy BE</button>
+          </div>
+          <div class="nm-stat-val nm-stat-val--violet" id="out-bytes">—</div>
+        </div>
+        <div class="nm-stat">
+          <div class="nm-stat-top">
+            <span class="nm-stat-label">Popcount &amp; ASCII</span>
+          </div>
+          <div class="nm-stat-val nm-stat-val--coral" id="out-meta">—</div>
+        </div>
+      </section>
+
+      <section class="util-card">
+        <div class="nm-bits-head">
+          <span class="nm-stat-label" id="bc-bits-title">
+            Interactive 32-Bit Grid (click any bit to flip)
+          </span>
+          <div class="nm-bits-legend">
+            <span><i class="nm-leg-dot nm-leg-dot--net"></i>Bit = 1</span>
+            <span><i class="nm-leg-dot nm-leg-dot--host"></i>Sign bit (Signed mode)</span>
+          </div>
+        </div>
+        <div class="bc-bytes" id="bc-bytes"></div>
+      </section>
+    </main>
+  </body>
+</html>
